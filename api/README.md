@@ -21,7 +21,7 @@ Comments
 TODO
 * <todo: consider, install HTTPie cli tool first REST tool evaluation >
 * <todo: consider, install Hurl cli testing frist microservice, already have curl installed what is the delta? Hurl has a dependency on libcurl, regression testing cli, >
-* <todo: consider, fist use of docker for api example, docker as application container, microservices, >
+* <todo: consider, first use of docker or podman for api example, likely podman as application container first class for AGW project, microservices, >
 
 DONE
 * <done: consider, intent to commit>
