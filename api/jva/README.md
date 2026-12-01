@@ -9,8 +9,8 @@ Objectives
 
 Comments - first class for AGW project
 * Spring Cloud Kubernetes, K8s cloud cluster client
-* Kubernetes dev, test, Minikube or Kind, local host cluster
-* Kubernetes prod, enterprise class K8s cluster, what is min hw/sw spec?
+* Kubernetes environments dev test qa; dev - can it build, test - does it integrate, qa - does it work req, Minikube or Kind, local host cluster
+* Kubernetes environments uat preprod (staging) prod; uat - is it accepted business, pre-prod - will it survice prod, prod - ship it end user, enterprise class K8s cluster, what is min hw/sw spec?
 
 ## Status
 TDOD
