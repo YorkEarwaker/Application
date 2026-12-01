@@ -7,6 +7,11 @@ Microservices, web services, rest, ...
 Objectives
 * AGW project microservices api layer
 
+Comments - first class for AGW project
+* Spring Cloud Kubernetes, K8s cloud cluster client
+* Kubernetes dev, test, Minikube or Kind, local host cluster
+* Kubernetes prod, enterprise class K8s cluster, what is min hw/sw spec?
+
 ## Status
 TDOD
 * <todo: conisder, java hello world microserice Spring Boot, maven build >
@@ -15,6 +20,9 @@ TDOD
 * <todo: consider, Eclipse ide project example, lower priority at this time, foss >
 * <todo: consider, VSCodium ide project example, first choice at this time, foss >
 * <todo: consider, evaluate java ide's for microservices foss, floss, seperate sub project, not in scope for now 2026.11.13 >
+* <todo: consider, Spring data microservice>
+* <todo: consider, Spring Cloud microservice, dependency K8s local cluster>
+* <todo: consider, K8s local cluster, Minikube or Kind, Kind docker out of the box, Minikube + podman driver, Minikube + LXD, Minikube + Incus, >
 
 DONE
 * <done: consider, intent to commit>
@@ -27,15 +35,18 @@ Libs
 * Quarkus, Red Hat
 * Micromaut, Microunaut Foundation, niche
 
-Service - discovery, registration
+Spring Cloud -  service, discovery, registration
 * Note. Eurika library remains activly mainteained by Netflix company project, only surviving Netflix component owned roadmap
 * Note. Eurika in maintenance mode, Linux Foundation socre it 43/100 health "Concerning", lifecycle "Declining" 5 active maintainers, 27 day median issue response
 * Note. Two seperate teams, Spring Cloud team maintain integration layer module spring-cloud-netflix using Eurekas api, Netflix host Eureka repo, own Eureka code base, design api, decide functionality, drive roadmap, use it in production, 
-* Note. Spring Cloud teams guidance, for new projects, perfer Kubernates-narive or Consul over Eureka, Kubernetes-native discovery is new centre of gravity for Spring ecosystem <todo: consider, find source>
-* Eureka Server, central service registry, 
+* Note. Spring Cloud teams guidance, for new projects, prefer Kubernates-narive or Consul over Eureka, Kubernetes-native discovery is new centre of gravity for Spring ecosystem <todo: consider, find source>
+* Eureka Server, central service registry, legacy defacto, avoid for new projects
 * Eureka Client, microserive auto registration on startup, discover other service queries
-* Kubernetes-native discovery, only works on K8s, no multi cluster federation, 
-* Others include; HashiCorp Consul, Alibaba Nacos, Spring Cloud Kubernates Discovery, etcd, Apache ZooKeeper, CoreDNS/K8s native DNS
+* Spring Cloud, [WS](https://spring.io/projects/spring-cloud), 
+* Spring Cloud Kubernetes, docs [WS](https://docs.spring.io/spring-cloud-kubernetes/docs/current/reference/html/index.html), reference [WS](https://docs.spring.io/spring-cloud-kubernetes/reference/index.html), drop in replacement for Eureka client, same DiscoveryClient interface, no need for separate registry server, used K8s native dns lookup/discovery readiness probes
+* Note. Kubernetes-native discovery, only works on K8s, no multi cluster federation, 
+* Note. Consul IBM (others?), for multi-tenancy, hybrid, 
+* Other client/registry combinations include; HashiCorp Consul, Alibaba Nacos, Spring Cloud Kubernates Discovery, etcd, Apache ZooKeeper, CoreDNS/K8s native DNS
 
 Kubernetes local cluster - local dev env, testing, learning
 * Minikube, docs [WS](https://minikube.sigs.k8s.io/docs/), official K8s SIG project for single-node/multi-node local K8s cluster, linux preferred drivers; Docker, KVM2, virtualBox, QEMU, Podman, SSH supported, 
@@ -60,3 +71,9 @@ Programming Languages
 
 * Microservice
 * REST
+
+News Papers - service, discovery, registry
+* Spring Cloud 2026.0.0 (aka Paddington) Has Been Released, [WS](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released), 20 November 2026, Spencer Gibb, Releases, Spring blog
+* Service Discovery: Eureka vs Kubernetes, [WS](https://www.javabrahman.com/spring/service-discovery-eureka-vs-kubernetes/), Nov 2026. Java Brahman, 
+* Migrating Spring Cloud Eureka Registry to K8s, [WS](https://www.springcloud.io/post/2023-02/migrating-spring-cloud-eureka-registry-to-k8s/#gsc.tab=0), 2023-02-15, tutorials, Spring Cloud, 
+* New Features For Spring Cloud Kubernetes In Spring Cloud 2021.0.0-M3, [WS](https://spring.io/blog/2021/10/26/new-features-for-spring-cloud-kubernetes-in-spring-cloud-2021-0-0-m3), 26 October 2021, Ryan Baxter, Engineering, Spring blog
