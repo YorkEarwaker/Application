@@ -2,6 +2,9 @@
 
 Microservices, web services, rest, ...
 
+See also
+* Sandboxed development environments, [GH](https://github.com/YorkEarwaker/Coding-Practice/tree/main/workflows/sde), AGW view for application & systems containers, with background re containers for K8s cluster requirement in this page
+
 ## Notes
 
 Objectives
@@ -20,8 +23,10 @@ TDOD
 * <todo: consider, Eclipse ide project example, lower priority at this time, foss >
 * <todo: consider, VSCodium ide project example, first choice at this time, foss >
 * <todo: consider, evaluate java ide's for microservices foss, floss, seperate sub project, not in scope for now 2026.11.13 >
-* <todo: consider, Spring data microservice>
-* <todo: consider, Spring Cloud microservice, dependency K8s local cluster>
+* <todo: consider, Spring web microservice, spring-boot-starter-webmvc, restful api's emmbedde http server, tomcat? >
+* <todo: consider, Spring data microservice, spring-boot-starter-data-jpa, db management db interactions, decentralized, >
+* <todo: consider, Spring cloud microservice, spring-cloud-starter-kubernetes-discovery, registry discovery other services, dependency K8s local host cluster>
+* <todo: consider, Spring cloud microservice, spring-cloud-starter-openfeign, declarative REST communication between services >
 * <todo: consider, K8s local cluster, Minikube or Kind, Kind docker out of the box, Minikube + podman driver, Minikube + LXD, Minikube + Incus, >
 
 DONE
@@ -55,7 +60,7 @@ Kubernetes local cluster - local dev env, testing, learning
 Spring boot components - migrations
 * Circuit breaker, now Resilience4j spring-cloud-starter-circuitbreaker-resilience4j, was Hystix,
 * Client side load balancing, now Spring Cloud LoadBalancer spring-cloud-starter-loadbalancer, was Ribbon, 
-* api gatewayl, now WebFlux/Netty reactive gateway or Spring Cloud Gateway Server WebMVC servlet based avoiding reactive code, was Zuul 1,
+* API gateway, now WebFlux/Netty reactive gateway or Spring Cloud Gateway Server WebMVC servlet based avoiding reactive code, was Zuul 1,
 * Aggregated metrics, now Micrometer + Prometheus + Grafana, Resiliece4j exposed cercuit breaker metrics via Micrometer, scraped by Prometheus, visualised in Grafana, was Tribune - Hystrix dashboard 
 
 Build
