@@ -28,6 +28,21 @@ TDOD
 * <todo: consider, Spring cloud microservice, spring-cloud-starter-kubernetes-discovery, registry discovery other services, dependency K8s local host cluster>
 * <todo: consider, Spring cloud microservice, spring-cloud-starter-openfeign, declarative REST communication between services >
 * <todo: consider, K8s local cluster, Minikube or Kind, Kind docker out of the box, Minikube + podman driver, Minikube + LXD, Minikube + Incus, >
+```
+todo's to add to list above. find some order of precedence pathyway for AGW project , for these and others above
+
+Spring Cloud Starter Gateway: For reactive API gateway functionality.
+Spring Cloud Starter LoadBalancer: For client-side load balancing.
+Spring Cloud Starter CircuitBreaker: For resilience patterns (using Resilience4j).
+Spring Cloud Starter Stream: For event-driven microservices with Kafka/RabbitMQ. ⁠
+Spring Cloud Starter Task: For short-lived microservices. ⁠
+Spring Cloud Starter Vault: For secure secret management.
+Spring Cloud Starter Function: For serverless function deployment.
+Spring Cloud Starter Config: For centralized external configuration.
+Synchronous: spring-boot-starter-restclient (RestClient, RestTemplate, @HttpExchange service clients)
+Reactive: spring-boot-starter-webclient (WebClient only, no server)
+Reactive server + client: spring-boot-starter-webflux (full WebFlux stack)
+```
 
 DONE
 * <done: consider, intent to commit>
@@ -36,7 +51,7 @@ DONE
 ## Libs
 
 Libs
-* Spring Boot, Broadcom, de facto standard
+* Spring Boot, [WS](https://docs.spring.io/spring-boot/index.html) Broadcom, de facto standard
 * Quarkus, Red Hat
 * Micromaut, Microunaut Foundation, niche
 
@@ -57,11 +72,19 @@ Kubernetes local cluster - local dev env, testing, learning
 * Minikube, docs [WS](https://minikube.sigs.k8s.io/docs/), official K8s SIG project for single-node/multi-node local K8s cluster, linux preferred drivers; Docker, KVM2, virtualBox, QEMU, Podman, SSH supported, 
 * Kind, io [WS](https://kind.sigs.k8s.io/), [GH](https://github.com/kubernetes-sigs/kind), review [WS](https://www.thewebisfree.com/listing/kind/), Kubernetes IN Docker, tool for Kubernetes SIG Testing team, runs local clusters, 
 
-Spring boot components - migrations
+Spring boot components - front end, migrations away from netflix ongoing
 * Circuit breaker, now Resilience4j spring-cloud-starter-circuitbreaker-resilience4j, was Hystix,
 * Client side load balancing, now Spring Cloud LoadBalancer spring-cloud-starter-loadbalancer, was Ribbon, 
 * API gateway, now WebFlux/Netty reactive gateway or Spring Cloud Gateway Server WebMVC servlet based avoiding reactive code, was Zuul 1,
 * Aggregated metrics, now Micrometer + Prometheus + Grafana, Resiliece4j exposed cercuit breaker metrics via Micrometer, scraped by Prometheus, visualised in Grafana, was Tribune - Hystrix dashboard 
+* Note. Prometheus (Spring front end requirement depricated? no scraping required with OTel?)
+
+Infrastructure components - backend end, 
+* Dashboard/visualisation, Grafna, compose.yaml with LGTM stack
+* Metrics storage/query, Prometheus (or Mimir)
+* Trace storage/query, Tempo (or Jaeger)
+* Log storage (optional), Loki
+* Recieves OTLP from app, routes transforms to backends listed above, OTel Connector (optional)
 
 Build
 * Gradle
@@ -69,7 +92,8 @@ Build
 
 Programming Languages
 * Java, jvm, frist class for microservice
-* Kotlin, jvm, in the running
+* Kotlin, jvm, future scope evaluate? 
+* Groovy, jvm, future scope evaluate? optional native compilation, GraalVM Native Image to AOT-compile Groovy to standalone binary, investigate further
 * Scala?, jvm, niche functional programming data intensive
 
 ## References
@@ -82,3 +106,13 @@ News Papers - service, discovery, registry
 * Service Discovery: Eureka vs Kubernetes, [WS](https://www.javabrahman.com/spring/service-discovery-eureka-vs-kubernetes/), Nov 2026. Java Brahman, 
 * Migrating Spring Cloud Eureka Registry to K8s, [WS](https://www.springcloud.io/post/2023-02/migrating-spring-cloud-eureka-registry-to-k8s/#gsc.tab=0), 2023-02-15, tutorials, Spring Cloud, 
 * New Features For Spring Cloud Kubernetes In Spring Cloud 2021.0.0-M3, [WS](https://spring.io/blog/2021/10/26/new-features-for-spring-cloud-kubernetes-in-spring-cloud-2021-0-0-m3), 26 October 2021, Ryan Baxter, Engineering, Spring blog
+
+Spring docs
+* Spring, [WS](https://spring.io/)
+* Spring Boot, [WS](https://docs.spring.io/spring-boot/index.html)
+* Spring Cloud, [WS](https://spring.io/projects/spring-cloud)
+* Spring Guides, [WS](https://spring.io/guides)
+* Spring Quickstart Guide, [WS](https://spring.io/quickstart)
+* Building an Application with Spring Boot, [WS](https://spring.io/guides/gs/spring-boot)
+* Building a RESTful Web Service, [WS](https://spring.io/guides/gs/rest-service)
+* ...
