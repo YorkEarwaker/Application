@@ -139,7 +139,7 @@ Maven install - download latest stable release
 * java jdk dependency, not shown here
 * curl dependency, not shown here
 * alternatively manually download the compressed file from the repository, for no curl option
-* check the latest stable maven release with curl, or visit the web page
+* check the latest stable maven release with curl, or visit the download web page [WS](https://maven.apache.org/download.cgi), 
 ```
 # curl to check stable version, aid of Brave AI
 # From Apache download page, maven tool version
