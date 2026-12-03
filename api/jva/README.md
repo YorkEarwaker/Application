@@ -95,8 +95,8 @@ Infrastructure components - backend end,
 
 Build
 * Ant, legacy, possible for Spring ecosystem but not recommended, 
-* Gradle, org [WS](https://gradle.org/), docs [WS](https://docs.gradle.org/current/userguide/userguide.html), first class for Spring, uses Kotlin & Groovy as DSL, multi module projects, 
-* Maven, org [WS](https://maven.apache.org/), docs [WS](), enterprise default, first class for Spring, first class for AGW project, center of gravity for Java, XML
+* Gradle, org [WS](https://gradle.org/), docs [WS](https://docs.gradle.org/current/userguide/userguide.html), first class for Spring, flexability, uses Kotlin & Groovy as DSL, multi module projects, 
+* Maven, org [WS](https://maven.apache.org/), docs [WS](), enterprise default, first class for Spring, dependability, first class for AGW project, center of gravity for Java, XML
 
 Programming Languages
 * Java, jvm, OpenJDK [WS](https://openjdk.org/), frist class for microservice
@@ -105,25 +105,160 @@ Programming Languages
 * Scala?, jvm, niche functional programming data intensive
 
 ## Output
-* hard dependency execution environment, Java OpenJDK, 
+* hard dependency execution environment, Java, like  OpenJDK, 
 * hard dependency build tool, Maven and/or Gradle
 * <todo: consider, moving the build tool content elsewhere and consolidate build tool info in one location, likely under automation repo>
 
 ### Maven install
+Status: Success! :)
+
 Build tool
 * Installing Maven, docs [WS](https://maven.apache.org/install.html), 
 * multiple installs into /opt use symlink to set active version
 * use Maven Wrapper for per project version pinning <todo: consider, research and example instance >
 
-Maven intstall
-* java jdk dependency, not shown here
-* curl dependency, not shown here
-* alternatively download the compressed file from the repository, for no curl option
-* /opt is the recommended install location
-* create symlinks to maven
-* query maven version to check install
+Maven intstall - apt
+* not recommended for latest release
+* check the latest apt release, often frozen one or more version behind latest, 
+* if version is okay `sudo apt install -y maven` if a suitable jdk is already installed
+* or `sudo apt install -y maven default-jdk` to also install the jdk dependency done.
+```
+$ apt-cache policy maven
+maven:
+  Installed: (none)
+  Candidate: 3.8.7-2
+  Version table:
+     3.8.7-2 500
+        500 http://gb.archive.ubuntu.com/ubuntu noble/universe amd64 Package
+$ sudo apt install -y maven default-jdk
+$ mvn -version
 ```
 
+Maven install - download latest stable release
+* thorough/complete, production, CI/CD, version pinned projects/teams
+* java jdk dependency, not shown here
+* curl dependency, not shown here
+* alternatively manually download the compressed file from the repository, for no curl option
+* check the latest stable maven release with curl, or visit the web page
+```
+# curl to check stable version, aid of Brave AI
+# From Apache download page, maven tool version
+# most reliable for scripting
+$ curl -fsSL https://maven.apache.org/download.cgi \
+> | grep -oE 'apache-maven-3\.[0-9]+\.[0-9]+-bin\.tar\.gz' \
+> | head -n1 \
+> | sed -E 's/apache-maven-([0-9.]+)-bin\.tar\.gz/\1/'
+3.10.2
+
+# From Maven Central metadata, artifact version
+$ curl -fsSL https://repo1.maven.org/maven2/org/apache/maven/maven/maven-metadata.xml \
+> | grep '<latest>' \
+> | sed -E 's/.*<latest>(.*?)<\/latest>.*/\1/'
+4.0.0-rc-7
+
+# or
+$ curl -fsSL https://repo1.maven.org/maven2/org/apache/maven/maven/maven-metadata.xml \
+> | grep -oP '(?<=<version>)[^<]+' \
+> | sort -V -r \
+> | head -1
+4.0.0-rc-7
+```
+* download the latest stable version 
+* the binary tarball and checksum
+```
+# cd directory to /tmp
+# to download load tarball + checksum files to
+$ cd /tmp
+
+# tarball download
+# try with non verbose option first
+$ curl -fLO "https://dlcdn.apache.org/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz" 
+
+# tarball download
+# try with flags for trouble shooting
+# -v                 Verbose output, see exactly where it fails
+# --http1.1          Forces HTTP/1.1 to avoid potential HTTP/2 framing issues
+# --retry 6          Up to 5 retry attempts
+# --retry-delay 5    Fixed five second pause between attempts
+# --retry-all-errors Critical, by default curl only retries on timeouts
+#                    and 5xx codes; a connection reset (err 56) is not
+#                    considered transient without this flag
+# -o _               Writes to the target file, overwrites from byte 0
+#                    underscore is the path+filename   
+$ curl -v --http1.1 --retry 5 --retry-delay 5 --retry-all-errors \
+> -o apache-maven-3.10.2-bin.tar.gz \
+> https://dlcdn.apache.org/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz
+
+# checksum download
+$ curl -fLO "https://dlcdn.apache.org/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz.sha512"
+
+# list /tmp directory contents to see files tarball and chechsum downloaded
+$ dir
+apache-maven-3.10.2-bin.tar.gz
+apache-maven-3.10.2-bin.tar.gz.sha512
+```
+* Ensure the tarball was not compromised using checksum
+```
+# Verify integrity of tarball with checksum
+$ printf '%s %s\n' \
+> "$(cat apache-maven-3.10.2-bin.tar.gz.sha512)" \
+> "apache-maven-3.10.2-bin.tar.gz" | sha512sum -c -
+apache-maven-3.10.2-bin.tar.gz: OK
+```
+* /opt is the recommended install location
+```
+# Extract tarball to /opt
+$ sudo tar -xzf apache-maven-3.10.2-bin.tar.gz -C /opt
+
+# check the /opt directory for the extracted contents
+$ dir /opt
+apache-maven-3.10.2
+```
+* create symlinks to maven
+```
+# create a stable symlink
+$ sudo ln -sfn /opt/apache-maven-3.10.2 /opt/maven
+
+# check the symlink
+$ ls -l /opt/maven
+lrwxrwxrwx 1 root root 24 Dec  3 19:24 /opt/maven -> /opt/apache-maven-3.10.2
+```
+* add the maven build tool to the system PATH
+```
+# Add to system PATH to a maven.sh shell script
+$ sudo tee /etc/profile.d/maven.sh > /dev/null <<'EOF'
+> export MAVEN_HOME=/opt/maven
+> export PATH="$MAVEN_HOME/bin:$PATH"
+> EOF
+
+# check the maven.sh script contents
+# show non printing characters -A
+# the only non printing char must be $ signifying newline '/nl'
+$ cat -A /etc/profile.d/maven.sh
+export MAVEN_HOME=/opt/maven$
+export PATH="$MAVEN_HOME/bin:$PATH"$
+```
+* Load into current session
+```
+$ source /etc/profile.d/maven.sh
+
+# check environment PATH variable
+$ echo $PATH
+/opt/maven/bin:
+
+# additional check
+$ type -a mvn
+mvn is /opt/maven/bin/mvn
+```
+* query maven version to check install successful
+```
+# verify maven version
+$ mvn -version
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+Maven home: /opt/maven
+Java version: 25.0.5.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-25-openjdk-amd64
+Default locale: en_US, platform encoding: UTF-8, time zone: Europe/London
+OS name: "linux", version: "7.0.0-44-generic", arch: "amd64", family: "unix"
 ```
 
 Parallel installs
