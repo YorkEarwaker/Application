@@ -4,6 +4,7 @@ Microservices, web services, rest, ...
 
 See also
 * Sandboxed development environments, [GH](https://github.com/YorkEarwaker/Coding-Practice/tree/main/workflows/sde), AGW view for application & systems containers, with background re containers for K8s cluster requirement in this page
+* Java, [GH](https://github.com/YorkEarwaker/Coding-Practice/tree/main/ubuntu/jva), for Ubuntu linux environments for AGW projects
 
 ## Notes
 
@@ -11,15 +12,18 @@ Objectives
 * AGW project microservices api layer
 
 Comments - first class for AGW project
+* Spring ecosystem, 
 * Spring Cloud Kubernetes, K8s cloud cluster client
 * Kubernetes environments dev test qa; dev - can it build, test - does it integrate, qa - does it work req, Minikube or Kind, local host cluster
 * Kubernetes environments uat preprod (staging) prod; uat - is it accepted business, pre-prod - will it survice prod, prod - ship it end user, enterprise class K8s cluster, what is min hw/sw spec?
+* Maven, build tool, 
+* Java, OpenJDK 17 21 25, programming language, execution environment,
 
 ## Status
 TDOD
 * <todo: conisder, java hello world microserice Spring Boot, maven build >
 * <todo: consider, java hello workd microservice Spring Boot, gradle build >
-* <todo: consider, kotlin hello world microserice Spring Boot?, ? build, >
+* <todo: consider, kotlin hello world microserice Spring Boot, maven build, >
 * <todo: consider, Eclipse ide project example, lower priority at this time, foss >
 * <todo: consider, VSCodium ide project example, first choice at this time, foss >
 * <todo: consider, evaluate java ide's for microservices foss, floss, seperate sub project, not in scope for now 2026.11.13 >
@@ -43,10 +47,13 @@ Synchronous: spring-boot-starter-restclient (RestClient, RestTemplate, @HttpExch
 Reactive: spring-boot-starter-webclient (WebClient only, no server)
 Reactive server + client: spring-boot-starter-webflux (full WebFlux stack)
 ```
+* <todo: consider, build tool install: maven, gradle, . build tool hard prerequisite for Spring ecosystem, must be either maven or gradle or both, ant not a first class option but a example demo would nontheless be interesting at some point, >
 
 DONE
 * <done: consider, intent to commit>
-* <done: consider, Spring Cloud Netflix, alternatives dependent on ecosystem, HashiCorp Consul, Alibaba Nacos, Spring Cloud Kubernates Discovery, etcd, Apache ZooKeeper, CoreDNS/K8s native DNS, all with compromises, Spring team recommend Kubernetes native for new projects, >
+* <done: consider, Spring Cloud Netflix requirements, alternatives dependent on ecosystem, HashiCorp Consul, Alibaba Nacos, Spring Cloud Kubernates Discovery, etcd, Apache ZooKeeper, CoreDNS/K8s native DNS, all with compromises, Spring team recommend Kubernetes native for new projects, >
+* <done: consider, Maven build tool for AGW project re Spring ecosystem, keep under review, >
+* <done: consider, Java install for Spring ecosystem, hard prerequisite, installed openjdk 17 21 25, >
 
 ## Libs
 
@@ -87,14 +94,39 @@ Infrastructure components - backend end,
 * Recieves OTLP from app, routes transforms to backends listed above, OTel Connector (optional)
 
 Build
-* Gradle
-* Maven, enterprise default
+* Ant, legacy, possible for Spring ecosystem but not recommended, 
+* Gradle, org [WS](https://gradle.org/), docs [WS](https://docs.gradle.org/current/userguide/userguide.html), first class for Spring, 
+* Maven, org [WS](https://maven.apache.org/), docs [WS](), enterprise default, first class for Spring, first class for AGW project
 
 Programming Languages
-* Java, jvm, frist class for microservice
+* Java, jvm, OpenJDK [WS](https://openjdk.org/), frist class for microservice
 * Kotlin, jvm, future scope evaluate? 
 * Groovy, jvm, future scope evaluate? optional native compilation, GraalVM Native Image to AOT-compile Groovy to standalone binary, investigate further
 * Scala?, jvm, niche functional programming data intensive
+
+## Output
+* hard dependency execution environment, Java OpenJDK, 
+* hard dependency build tool, Maven or Gradle
+
+### Maven install
+Build tool
+* Installing Maven, docs [WS](https://maven.apache.org/install.html), 
+* multiple installs into /opt use symlink to set active version
+* use Maven Wrapper for per project version pinning <todo: consider, research and example instance >
+
+```
+tbd
+```
+
+### Gradle install
+Build tool
+* Installing Gradle, docs [WS](https://docs.gradle.org/current/userguide/installation.html#installation), 
+* multiple installs into /opt use symlink to set active version
+* use Gradle Wrapper for per project version pinning <todo: consider, research and example instance >
+
+```
+tbd
+```
 
 ## References
 
