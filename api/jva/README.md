@@ -95,8 +95,8 @@ Infrastructure components - backend end,
 
 Build
 * Ant, legacy, possible for Spring ecosystem but not recommended, 
-* Gradle, org [WS](https://gradle.org/), docs [WS](https://docs.gradle.org/current/userguide/userguide.html), first class for Spring, 
-* Maven, org [WS](https://maven.apache.org/), docs [WS](), enterprise default, first class for Spring, first class for AGW project
+* Gradle, org [WS](https://gradle.org/), docs [WS](https://docs.gradle.org/current/userguide/userguide.html), first class for Spring, uses Kotlin & Groovy as DSL, multi module projects, 
+* Maven, org [WS](https://maven.apache.org/), docs [WS](), enterprise default, first class for Spring, first class for AGW project, center of gravity for Java, XML
 
 Programming Languages
 * Java, jvm, OpenJDK [WS](https://openjdk.org/), frist class for microservice
@@ -106,7 +106,8 @@ Programming Languages
 
 ## Output
 * hard dependency execution environment, Java OpenJDK, 
-* hard dependency build tool, Maven or Gradle
+* hard dependency build tool, Maven and/or Gradle
+* <todo: consider, moving the build tool content elsewhere and consolidate build tool info in one location, likely under automation repo>
 
 ### Maven install
 Build tool
@@ -114,8 +115,45 @@ Build tool
 * multiple installs into /opt use symlink to set active version
 * use Maven Wrapper for per project version pinning <todo: consider, research and example instance >
 
+Maven intstall
+* java jdk dependency, not shown here
+* curl dependency, not shown here
+* alternatively download the compressed file from the repository, for no curl option
+* /opt is the recommended install location
+* create symlinks to maven
+* query maven version to check install
 ```
-tbd
+
+```
+
+Parallel installs
+* Recommended pattern
+* Assuming there will likely be only one per major release version
+```
+# Different versions coexist side by side
+/opt/apache-maven-3.10.2/
+/opt/apache-maven-4.0.0/
+
+# One symlink points to the 'active' version
+sudo ln -sfn /opt/apache-maven-3.10.2 /opt/maven
+
+# Upgrate or switch: simply repoint the symlink
+sudo ln -sfn /opt/apache-maven-4.0.0 /opt/maven
+```
+
+Maven Wrapper
+* per project verson pinning <todo: consider, link to primary source>
+* if a project <i>must</i> build with a specific point or patch release version
+* the precise version on first use is downloaded and chached in `~/.m2/wrapper/`
+* for project scoped builds which cannot use latest global version in `/opt`
+```
+# in project, pin the version via
+# .mvn/wrapper/maven-wrapper.properties
+# key value pair example
+distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/4.0.0/apache-maven-4.0.0-bin.tar.gz
+
+# Build with the pinned version, no global Maven required
+./mvnw clean install
 ```
 
 ### Gradle install
