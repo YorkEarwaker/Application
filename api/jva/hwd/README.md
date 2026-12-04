@@ -1,6 +1,6 @@
-# Hello world microservice 
+# Hello world microservice hwd
 
-stub.
+Java Spring Boot hello world microservice.
 
 ## Notes
 
@@ -50,6 +50,12 @@ Third run failed due to package naming error.
 $ mvn spring-boot:run
 
 # tomcat started but url returned 404 error
+Whitelabel Error Page
+
+This application has no explicit mapping for /error, so you are seeing this as a fallback.
+Fri Dec 04 18:00:30 GMT 2026
+There was an unexpected error (type=Not Found, status=404).
+
 # after stopping the Ctrl C in terminal to stop the tomcat process
 ^C[INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
