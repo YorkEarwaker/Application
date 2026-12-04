@@ -10,7 +10,7 @@
         <version>3.3.5</version>
         <relativePath/>
     </parent>
-    <groupId>org.agw</groupId>
+    <groupId>org.agw.api.xmp</groupId>
     <artifactId>helloworld</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <dependencies>
