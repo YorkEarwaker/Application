@@ -66,6 +66,8 @@ There was an unexpected error (type=Not Found, status=404).
 ```
 * the problem was a misspelled package name in one of the classes even though both files were in the same directory 
 * the error was fixed with both java files now reading `package org.agw.api.xmp;` 
+* Brave AI suggested checking if both files were in the same package directory, which provided a hint.
+* But as it turned out is was a package naming issue in the java files themselves.
 ```
 $ cat -A HelloWorld.java
 package org.agw.api.exp;$
