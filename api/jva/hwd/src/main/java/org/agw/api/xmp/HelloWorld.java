@@ -1,4 +1,4 @@
-package org.agw.api.exp
+package org.agw.api.xmp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
