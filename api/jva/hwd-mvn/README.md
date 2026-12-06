@@ -1,4 +1,4 @@
-# Hello world microservice hwd-mvn
+# Hello world microservice maven hwd-mvn
 
 Java Spring Boot hello world microservice using the Maven build tool.
 
