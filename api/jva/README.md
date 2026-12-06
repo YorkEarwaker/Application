@@ -21,7 +21,6 @@ Comments - first class for AGW project
 
 ## Status
 TDOD
-* <todo: conisder, java hello world microserice Spring Boot, maven build >
 * <todo: consider, java hello workd microservice Spring Boot, gradle build >
 * <todo: consider, kotlin hello world microserice Spring Boot, maven build, >
 * <todo: consider, Eclipse ide project example, lower priority at this time, foss >
@@ -54,6 +53,7 @@ DONE
 * <done: consider, Spring Cloud Netflix requirements, alternatives dependent on ecosystem, HashiCorp Consul, Alibaba Nacos, Spring Cloud Kubernates Discovery, etcd, Apache ZooKeeper, CoreDNS/K8s native DNS, all with compromises, Spring team recommend Kubernetes native for new projects, >
 * <done: consider, Maven build tool for AGW project re Spring ecosystem, keep under review, >
 * <done: consider, Java install for Spring ecosystem, hard prerequisite, installed openjdk 17 21 25, >
+* <done: conisder, Java hello world microserice Spring Boot, maven build tool, see /hwd-mvn >
 
 ## Libs
 

@@ -1,18 +1,20 @@
-# Hello world microservice hwd
+# Hello world microservice hwd-mvn
 
-Java Spring Boot hello world microservice.
+Java Spring Boot hello world microservice using the Maven build tool.
 
 ## Notes
 
 Objective
 * Hello World api microservice using Spring Boot
+* Using the build tool Maven.
 
 ## Status
 TODO
-* <todo: consider, minimal code set config set >
+* <todo: consider, what other refinments could be made to this example project>
 
 DONE
 * <done: consider, intent to commit>
+* <done: consider, minimal code set config set >
 
 ## Output
 Status: Success! :)
