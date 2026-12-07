@@ -23,6 +23,7 @@ Comments - first class for AGW project
 TDOD
 * <todo: consider, java hello workd microservice Spring Boot, gradle build >
 * <todo: consider, kotlin hello world microserice Spring Boot, maven build, >
+* <todo: consider, evaluation kmp-lsp for Helix for kotlin/java/swift editor no JVM >
 * <todo: consider, Eclipse ide project example, lower priority at this time, foss >
 * <todo: consider, VSCodium ide project example, first choice at this time, foss >
 * <todo: consider, evaluate java ide's for microservices foss, floss, seperate sub project, not in scope for now 2026.11.13 >
@@ -46,14 +47,16 @@ Synchronous: spring-boot-starter-restclient (RestClient, RestTemplate, @HttpExch
 Reactive: spring-boot-starter-webclient (WebClient only, no server)
 Reactive server + client: spring-boot-starter-webflux (full WebFlux stack)
 ```
-* <todo: consider, build tool install: maven, gradle, . build tool hard prerequisite for Spring ecosystem, must be either maven or gradle or both, ant not a first class option but a example demo would nontheless be interesting at some point, >
+* <todo: consider, install gradle build tool, hard prequisite for /hwd-grd project, >
 
 DONE
 * <done: consider, intent to commit>
 * <done: consider, Spring Cloud Netflix requirements, alternatives dependent on ecosystem, HashiCorp Consul, Alibaba Nacos, Spring Cloud Kubernates Discovery, etcd, Apache ZooKeeper, CoreDNS/K8s native DNS, all with compromises, Spring team recommend Kubernetes native for new projects, >
-* <done: consider, Maven build tool for AGW project re Spring ecosystem, keep under review, >
+* <done: consider, Maven build tool first class for AGW project re Spring ecosystem, keep under review, >
 * <done: consider, Java install for Spring ecosystem, hard prerequisite, installed openjdk 17 21 25, >
 * <done: conisder, Java hello world microserice Spring Boot, maven build tool, see /hwd-mvn >
+* <done: consider, build tool install: maven, gradle, . build tool hard prerequisite for Spring ecosystem, must be either maven or gradle or both, ant not a first class option but a example demo would nontheless be interesting at some point, wip >
+* <done: consider, install maven build tool, hard prerequisit for /hwd-mvn project, success, completed, >
 
 ## Libs
 
@@ -103,6 +106,9 @@ Programming Languages
 * Kotlin, jvm, future scope evaluate? 
 * Groovy, jvm, future scope evaluate? optional native compilation, GraalVM Native Image to AOT-compile Groovy to standalone binary, investigate further
 * Scala?, jvm, niche functional programming data intensive
+
+IDE/Editor
+* KMP-LSP, [GH](https://github.com/Hessesian/kmp-lsp), crate [WS](https://crates.io/crates/kmp-lsp), Helix LSP written in rust for kotlin/java/swift editing in Helix 
 
 ## Output
 * hard dependency execution environment, Java, like  OpenJDK, 
