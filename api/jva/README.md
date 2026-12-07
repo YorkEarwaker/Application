@@ -103,8 +103,8 @@ Build
 
 Programming Languages
 * Java, jvm, OpenJDK [WS](https://openjdk.org/), frist class for microservice
-* Kotlin, jvm, future scope evaluate? 
-* Groovy, jvm, future scope evaluate? optional native compilation, GraalVM Native Image to AOT-compile Groovy to standalone binary, investigate further
+* Kotlin, jvm, future scope evaluate? first class gradle scripting, 
+* Groovy, jvm, future scope evaluate? legacy gradle scripting, optional native compilation, GraalVM Native Image to AOT-compile Groovy to standalone binary, investigate further
 * Scala?, jvm, niche functional programming data intensive
 
 IDE/Editor
