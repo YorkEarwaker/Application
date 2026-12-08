@@ -27,10 +27,9 @@ Platform systems
 
 Technology systems
 * Http server, Apache
-* JBoss, Red Hat
-* Jetty, Eclipse
 * Tomcat, Apache
 * CyclonDDS, Eclipse
+* Artimis, Apache
 * ...
 
 ## Status
@@ -41,6 +40,7 @@ TODO
 
 DONE
 * <done: consider, intent to commit>
+* <done: consider, remove jboss and jetty from technology systems as examples as may not be used in AGW project, those listed are currently candidate systems>
 
 ## References
 
