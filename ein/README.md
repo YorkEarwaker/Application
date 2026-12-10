@@ -13,14 +13,14 @@ Integration of
 ## Status
 
 TODO
-* <todo: consider, Apache Camel, >
 * <todo: consider, WS02, >
 * <todo: consider, workflow, BPMN, CMN, DMN, tripple crown, >
-* <todo: consider, messaging system, MQ, MQTT broker, ... >
 
 DONE
 * <done: intent to commit>
 * <done: consider, integration project \eai, enterprise application integration patterns, start with connector, for data retrieval, consider use of relevant Apache foundation projects, This capability will be held in the Application repository, from Climate Model repo >
+* <done: consider, Apache Camel, not at this time 10.12.2026 overkill, when end points exceed circa 10, >
+* <todo: consider, messaging system, AMQP, MQTT, STOMP, broker, Apache Artemis candiate selected for AGW project messaging broker,   >
 
 ## Libraries
 
