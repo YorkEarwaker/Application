@@ -29,7 +29,7 @@ Technology systems
 * Http server, Apache
 * Tomcat, Apache
 * CyclonDDS, Eclipse
-* Artimis, Apache
+* Artemis, Apache
 * ...
 
 ## Status
