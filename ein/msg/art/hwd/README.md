@@ -1,5 +1,5 @@
-# Hello world artimis hwd
+# Hello world artemis hwd
 
-Apache Artimis hello world example, tbd
+Apache Artemis hello world example, tbd
 
 stub. 
