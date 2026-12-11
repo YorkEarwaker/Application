@@ -45,26 +45,36 @@ DONE
 
 ## Output
 
+* <todo: consider, remove these context diagrams from here move to Artemis, also concentrat on general use cases some of hese are very niche, >
+* <tdoo: consider, overall context diagram for this likely layerd architecture >
+
 Context diagram - sensor data ingress
 * Time series data
 ```
+Current scope
        IoT          Message             
       Device       Broker/Hub          Data  
        MQTT  ---->  Artemis   ---->  Platform
+
+Future scope tbd
+       IoT            Dedicated
+      Device         MQTT Brokber 
+       MQTT  ---->  Mosquitto/EMQX?  ---->  Artemis
 ```
 
 Context diagram - api interaction
 * dose not show api gateway, tbc
 * TBD as api gateway?
 ```
-                                       Data
-     Spring  ---->  Artemis   ---->  Platform
+     Spring                          Subscriber
+      AMQP   ---->  Artemis   ---->     AMQP
 ```
 
 Context diagram - enterprise integration
 * pub/sub message queues
 ```
-     tbd
+     Publisher                       Subscriber 
+       AMQP  ---->  Artemis   ---->     AMQP
 ```
 
 Context diagrem - dds
@@ -72,6 +82,7 @@ Context diagrem - dds
 ```
     tbd
 ```
+
 ## References
 
 * European alternatives for digital products, [WS](https://european-alternatives.eu/), EU, 
