@@ -49,18 +49,23 @@ DONE
 * <tdoo: consider, overall context diagram for this likely layerd architecture, wip >
 
 Context diagram - data ingress
+* mqtt protocol
 ```
-     Edge/Field  ---->  Messaging Broker   ---->  Data Platform
+     Edge/Field  ---->   Message Broker   ---->  Data Platform
 ```
 
 Context diagram - web services
+* crud actions
+* websockts, server sent events, push api
 ```
-     Client     <---->  REST Applications  <--->  Data Platform    
+     Client      <--->  REST Applications  <--->  Data Platform    
 ```
 
-context diagram - data egress
+context diagram - enterprise application integration
+* amqp, stomp, jms, 
+* pub/sub, message queues
 ```
-     future scope
+    Service A    ---->   Message Broker    ---->  Service B   
 ```
 ## References
 
