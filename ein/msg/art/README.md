@@ -22,6 +22,49 @@ DONE
 
 * Artemis, [WS](https://artemis.apache.org/), Apache
 
+## Output
+
+* <todo: consider, refactor these stream of conciousness, first cut message flows>
+
+Context diagram - sensor data ingress
+* Time series data
+```
+Current scope
+       IoT          Message             
+      Device       Broker/Hub          Data  
+       MQTT  ---->  Artemis   ---->  Platform
+
+Future scope tbd
+       IoT            Dedicated
+      Device         MQTT Brokber 
+       MQTT  ---->  Mosquitto/EMQX?  ---->  Artemis
+```
+
+Context diagram - api interaction
+* dose not show api gateway, tbc
+* TBD as api gateway?
+```
+     Spring                          Subscriber
+      AMQP   ---->  Artemis   ---->     AMQP
+```
+
+Context diagram - enterprise integration
+* pub/sub message queues
+```
+     Publisher                       Subscriber 
+       AMQP  ---->  Artemis   ---->     AMQP
+
+```
+
+Context diagrem - dds
+* pub/sub via dds broker
+```
+
+    tbd
+
+```
+
+
 ## References
 
 
