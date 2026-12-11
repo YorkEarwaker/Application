@@ -42,17 +42,26 @@ TODO
 DONE
 * <done: consider, intent to commit>
 * <done: consider, remove jboss and jetty from technology systems as examples as may not be used in AGW project, those listed are currently candidate systems>
+* <done: consider, remove these context diagrams from here move to Artemis, also concentrat on general use cases some of hese are very niche, >
 
 ## Output
 
-* <todo: consider, remove these context diagrams from here move to Artemis, also concentrat on general use cases some of hese are very niche, >
-* <tdoo: consider, overall context diagram for this likely layerd architecture >
+* <tdoo: consider, overall context diagram for this likely layerd architecture, wip >
 
-Context diagram
+Context diagram - data ingress
 ```
-   Edge/Field  ----> Messaging Broker ----> Data Platform
+     Edge/Field  ---->  Messaging Broker   ---->  Data Platform
 ```
 
+Context diagram - web services
+```
+     Client     <---->  REST Applications  <--->  Data Platform    
+```
+
+context diagram - data egress
+```
+     future scope
+```
 ## References
 
 * European alternatives for digital products, [WS](https://european-alternatives.eu/), EU, 
