@@ -37,11 +37,41 @@ Technology systems
 TODO
 * <todo: consider, enterprise integration project, likely several project that break out of that seperately >
 * <todo: consider, first use case for climate model, connector, >
+* <todo: consider, what is the design decicion re spring interaction with the data platform, probs not direct, ponder more, >
 
 DONE
 * <done: consider, intent to commit>
 * <done: consider, remove jboss and jetty from technology systems as examples as may not be used in AGW project, those listed are currently candidate systems>
 
+## Output
+
+Context diagram - sensor data ingress
+* Time series data
+```
+       IoT          Message             
+      Device       Broker/Hub          Data  
+       MQTT  ---->  Artemis   ---->  Platform
+```
+
+Context diagram - api interaction
+* dose not show api gateway, tbc
+* TBD as api gateway?
+```
+                                       Data
+     Spring  ---->  Artemis   ---->  Platform
+```
+
+Context diagram - enterprise integration
+* pub/sub message queues
+```
+     tbd
+```
+
+Context diagrem - dds
+* pub/sub
+```
+    tbd
+```
 ## References
 
 * European alternatives for digital products, [WS](https://european-alternatives.eu/), EU, 
