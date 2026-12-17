@@ -17,6 +17,11 @@ TODO
 DONE
 * <done: consider, intent to commit>
 
+## Libs
+
+Data
+* PostGIS, [WS](https://postgis.net/) foss
+
 ## References
 
 * Geographic information system GIS, 
