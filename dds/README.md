@@ -72,13 +72,19 @@ Context diagram - generic
 
 Context diagram - high level candidate architecture
 * <todo: consider, candidate dds bridges, >
+* <todo: consider, fiber is this necessary, only in special cases? most over mobile 4/5G network, >
 ```
-Terestial communication
+Terrestrial communication - low frequency telemetry
 
       DDS      ---->    Message    ---->      LoRa      ---->    Message
      System             Broker                WiFi               Broker
 
-Satelite communication
+Terrestrial communications - backhaul, high frequency telemetry
+
+      DDS      ---->    Message     ---->     4G/5G     ---->    Message
+     System             Broker                Mobile             Broker
+
+Satelite communication - fallback, backhaul for remote sites no fiber no NG cell/mobile coverage
 
       DDS      ---->    Message    ---->    Starlink    ---->    Message
      System             Broker              / OneWeb             Broker
@@ -115,7 +121,4 @@ Context diagram - health
 ## References
 
 * DDS, OMG
-
-
-
 
