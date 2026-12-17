@@ -53,6 +53,65 @@ Organisations
 * Object Management Group
 * ...
 
+Messaging FOSS
+* NanoMQ
+* others?
+
+Other specifications
+* LoRa APRS Meteostation, [GH](https://github.com/iw1cgw/LoRa_APRS_Meteo_dds-cgw), LoRa/APRS-IS, OK2DDS, forks ddaqua6 and iw1cgw, ESP32 boards such as the LilyGO TTGO LoRa32, UK transmition on 433.775 MHz — European LoRa APRS calling frequency, typically SF12/BW125
+* HADS here is the Hydrometeorological Automated Data System, GOES. US
+
+## Output
+
+Context diagram - generic
+* General use case
+* Center is distributed and federated
+```
+     Field     ---->     Edge     ---->     Network     ---->    Center
+```
+
+Context diagram - high level candidate architecture
+* <todo: consider, candidate dds bridges, >
+```
+Terestial communication
+
+      DDS      ---->    Message    ---->      LoRa      ---->    Message
+     System             Broker                WiFi               Broker
+
+Satelite communication
+
+      DDS      ---->    Message    ---->    Starlink    ---->    Message
+     System             Broker              / OneWeb             Broker
+                                            / IRIS²
+```
+
+Context diagram - micro grid
+* DDS yes
+```
+     TBD
+```
+
+Context diagram - hybrid power generation
+* DDS likely extension of micro grid use case
+```
+     TBD
+```
+
+Context diagram - weather station 
+* DDS possibly in some use cases, tee shirt sizing sml system
+* <todo: consider, pros cons of dds for weather stations, is it over engineering to include dds for weather stations, >
+```
+    TBD
+```
+
+Context diagram - health
+* global healthcare
+* public healthcare
+```
+     TBD
+```
+
+
 ## References
 
 * DDS, OMG
